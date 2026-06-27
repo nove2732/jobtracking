@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Job {
+  id               String    @id @default(cuid())
+  url              String?
+  companyName      String
+  position         String
+  deadline         DateTime?
+  location         String?
+  employmentType   String?
+  category         String?
+
+  overview         String?   @db.Text
+  responsibilities String?   @db.Text
+  requirements     String?   @db.Text
+  preferred        String?   @db.Text
+  process          String?   @db.Text
+  others           String?   @db.Text
+
+  status           String    @default("draft")
+  notes            String?   @db.Text
+
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+}
